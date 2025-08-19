@@ -1,0 +1,787 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Novos Afortunados — Clube</title>
+  <meta name="description" content="Segredos estratégicos para faturar no automático. Acesso a aulas práticas, materiais exclusivos, produtos validados e suporte." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Novos Afortunados — Clube" />
+  <meta property="og:description" content="Segredos estratégicos que me fazem faturar R$ +30 mil por dia com uma estrutura de vendas automática." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://novosafortunados.com/wp-content/uploads/2024/10/NOVOS-AFORTUNADOS-LOGO.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --card:#121212;
+      --muted:#8a8a8a;
+      --text:#f7f7f7;
+      --brand:#f4b400;
+      --brand-2:#12d640;
+      --max:1100px;
+      --radius:18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    * { box-sizing:border-box }
+    html,body { 
+      margin:0; 
+      padding:0; 
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 25%, #0f0f0f 50%, #1e1e1e 75%, #0b0b0b 100%);
+      background-attachment: fixed;
+      color:var(--text); 
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      position: relative;
+    }
+    
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(244, 180, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(18, 214, 64, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(244, 180, 0, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    a { color:inherit; text-decoration:none }
+    img { max-width:100%; display:block }
+    .wrap { max-width:var(--max); margin:0 auto; padding:24px }
+    .btn {
+      display:inline-block; padding:16px 28px; border-radius:999px; font-weight:800; letter-spacing:.2px;
+      background:linear-gradient(135deg, #ffd54a, #ffb300); color:#161616; box-shadow:var(--shadow); transform:translateY(0); transition:.2s ease;
+      cursor: pointer; border: none; font-size: 16px;
+    }
+    .btn:hover { transform:translateY(-2px); opacity:.95 }
+    .btn-outline { background:transparent; border:2px solid var(--brand); color:var(--brand); }
+    .btn-large { padding: 20px 36px; font-size: 18px; }
+    .badge { display:inline-block; background:#1c1c1c; border:1px solid #2a2a2a; padding:8px 12px; border-radius:999px; color:#e9e9e9; font-weight:600; }
+    header { 
+      position: sticky; 
+      top: 0; 
+      z-index: 10; 
+      backdrop-filter: saturate(180%) blur(20px); 
+      background: linear-gradient(135deg, rgba(11,11,11,0.8), rgba(26,26,26,0.6)); 
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:16px }
+    .nav .logo { display:flex; align-items:center; gap:12px; font-weight:800 }
+    .nav img { width:110px; height:auto; border-radius:12px }
+    .hero { padding:48px 0 16px }
+    .hero .grid { display:grid; grid-template-columns:1.1fr .9fr; gap:36px; align-items:center }
+    .hero h1 { font-size:clamp(28px, 4vw, 44px); line-height:1.1; margin:16px 0 }
+    .lead { font-size:clamp(16px, 2vw, 20px); color:#eaeaea; opacity:.95 }
+    .cta-row { display:flex; gap:14px; flex-wrap:wrap; margin-top:22px }
+    .pill { font-weight:700; color:#101010; background:linear-gradient(135deg, #b0ff7b, #12d640); border-radius:999px; padding:10px 16px; display:inline-flex; align-items:center; gap:8px }
+    .section { padding:40px 0 }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:16px }
+    .card {
+      background: linear-gradient(145deg, rgba(18, 18, 18, 0.9), rgba(30, 30, 30, 0.8));
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover { 
+      transform: translateY(-8px) scale(1.02); 
+      box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.6),
+        0 0 30px rgba(244, 180, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    .card h3 { margin:6px 0 8px; font-size:18px }
+    .muted { color:var(--muted) }
+    .list { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:10px; margin-top:16px }
+    .list li { background:#121212; border:1px dashed #2a2a2a; padding:14px 16px; border-radius:12px; list-style: none; }
+    .pricing {
+      display:grid; grid-template-columns:1fr; gap:24px; align-items:center; background:linear-gradient(180deg, #1a1a1a, #121212); border:1px solid #2a2a2a; border-radius:var(--radius); padding:32px; text-align: center;
+    }
+    .price { font-size:36px; font-weight:800 }
+    .price .from { text-decoration:line-through; color:var(--muted); font-size:24px; margin-right:12px; }
+    .testimonials { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px; margin-top:32px; }
+    .testimonial { background:var(--card); border:1px solid #1f1f1f; border-radius:var(--radius); padding:24px; }
+    .testimonial-author { display:flex; align-items:center; gap:12px; margin-top:16px; }
+    .testimonial-avatar { width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg, var(--brand), var(--brand-2)); display:flex; align-items:center; justify-content:center; font-weight:800; }
+    .countdown { display:flex; gap:16px; justify-content:center; margin:24px 0; }
+    .countdown-item { text-align:center; background:var(--card); border:1px solid #2a2a2a; border-radius:12px; padding:16px; min-width:80px; }
+    .countdown-number { font-size:24px; font-weight:800; color:var(--brand); }
+    .countdown-label { font-size:12px; color:var(--muted); text-transform:uppercase; }
+    .faq { margin-top:48px; }
+    .faq-item { background:var(--card); border:1px solid #1f1f1f; border-radius:var(--radius); margin-bottom:12px; overflow:hidden; }
+    .faq-question { padding:20px; cursor:pointer; font-weight:600; display:flex; justify-content:space-between; align-items:center; }
+    .faq-answer { padding:0 20px 20px; color:var(--muted); display:none; }
+    .faq-item.active .faq-answer { display:block; }
+    .faq-toggle { transition:transform 0.2s ease; }
+    .faq-item.active .faq-toggle { transform:rotate(180deg); }
+    .guarantee-badge { display:flex; flex-direction:column; align-items:center; }
+    
+    @media (max-width: 768px) {
+      .hero .grid { grid-template-columns:1fr; text-align:center; }
+      .cards { grid-template-columns:1fr; }
+      .list { grid-template-columns:1fr; }
+      .countdown { flex-wrap:wrap; }
+      .cta-row { justify-content:center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav class="nav">
+        <div class="logo">
+          <img src="https://novosafortunados.com/wp-content/uploads/2024/10/NOVOS-AFORTUNADOS-LOGO.png" alt="Novos Afortunados">
+        </div>
+        <a href="#pricing" class="btn">Entrar no Clube</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="grid">
+          <div>
+            <div class="badge">🔥 Oferta Limitada</div>
+            <div style="background: linear-gradient(135deg, #dc2626, #b91c1c); color: white; padding: 16px 24px; border-radius: 12px; font-weight: 700; text-align: center; margin: 20px 0; box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3); font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 12px;">
+              🔥 Últimas 47 vagas disponíveis
+            </div>
+            <h1>Aprenda as <span style="color:var(--brand)">Estratégias</span> que uso para gerar <span style="color:var(--brand-2)">renda consistente</span> online</h1>
+            <p class="lead">Método prático e testado para construir um negócio digital lucrativo, mesmo começando do zero.</p>
+            <div class="cta-row">
+              <a href="#pricing" class="btn btn-large">Quero Entrar Agora</a>
+              <div class="pill">
+                <span>💰</span>
+                Garantia de 7 dias
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="countdown">
+              <div class="countdown-item">
+                <div class="countdown-number" id="hours">23</div>
+                <div class="countdown-label">Horas</div>
+              </div>
+              <div class="countdown-item">
+                <div class="countdown-number" id="minutes">45</div>
+                <div class="countdown-label">Minutos</div>
+              </div>
+              <div class="countdown-item">
+                <div class="countdown-number" id="seconds">12</div>
+                <div class="countdown-label">Segundos</div>
+              </div>
+            </div>
+            <div style="text-align:center; color:var(--muted); margin-top:16px;">
+              ⏰ Oferta expira em breve!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 style="text-align:center; margin-bottom:32px;">O que você vai aprender:</h2>
+        <p style="text-align:center; color:var(--muted); margin-bottom:32px; font-size:18px;">Conteúdo prático baseado em resultados reais</p>
+        <div class="cards">
+          <div class="card">
+            <h3>💰 Primeiros Resultados</h3>
+            <p class="muted">Como estruturar seu primeiro negócio digital e gerar suas primeiras vendas online</p>
+          </div>
+          <div class="card">
+            <h3>🎯 Mentoria Direta</h3>
+            <p class="muted">Suporte personalizado via Instagram para tirar dúvidas e acelerar resultados</p>
+          </div>
+          <div class="card">
+            <h3>📚 Materiais Práticos</h3>
+            <p class="muted">Templates, planilhas e ferramentas que uso no meu próprio negócio</p>
+          </div>
+          <div class="card">
+            <h3>✅ Nichos Validados</h3>
+            <p class="muted">Mercados testados com alta demanda e potencial de lucro comprovado</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resumo do Conteúdo -->
+    <section class="section">
+      <div class="wrap">
+        <h2 style="text-align:center; margin-bottom:16px;">📚 Conteúdo Completo do Treinamento</h2>
+        <p style="text-align:center; color:var(--muted); margin-bottom:48px; font-size:18px;">Mais de 40 horas de conteúdo prático dividido em 10 módulos estruturados</p>
+        
+        <div style="background:rgba(244, 180, 0, 0.05); border:1px solid rgba(244, 180, 0, 0.2); border-radius:16px; padding:32px; margin-bottom:64px; text-align:center;">
+          <h3 style="color:var(--brand); margin-bottom:24px; font-size:24px;">🎯 O que você vai receber:</h3>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:24px; margin-top:32px;">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px; background:rgba(255,255,255,0.02); border-radius:12px;">
+              <span style="color:var(--brand); font-size:32px;">🎥</span>
+              <span style="font-weight:600; font-size:18px;">40+ horas de vídeo</span>
+              <span style="color:var(--muted); font-size:14px; text-align:center;">Aulas práticas e diretas ao ponto</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px; background:rgba(255,255,255,0.02); border-radius:12px;">
+              <span style="color:var(--brand); font-size:32px;">📋</span>
+              <span style="font-weight:600; font-size:18px;">15+ planilhas</span>
+              <span style="color:var(--muted); font-size:14px; text-align:center;">Templates prontos para usar</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px; background:rgba(255,255,255,0.02); border-radius:12px;">
+              <span style="color:var(--brand); font-size:32px;">📖</span>
+              <span style="font-weight:600; font-size:18px;">E-books exclusivos</span>
+              <span style="color:var(--muted); font-size:14px; text-align:center;">Materiais complementares</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px; background:rgba(255,255,255,0.02); border-radius:12px;">
+              <span style="color:var(--brand); font-size:32px;">🎯</span>
+              <span style="font-weight:600; font-size:18px;">Exercícios práticos</span>
+              <span style="color:var(--muted); font-size:14px; text-align:center;">Atividades para fixar o aprendizado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Módulos Detalhados -->
+    <section class="section" style="background:rgba(255,255,255,0.01); border-top:1px solid rgba(255,255,255,0.05); border-bottom:1px solid rgba(255,255,255,0.05);">
+      <div class="wrap">
+        <h2 style="text-align:center; margin-bottom:48px; font-size:28px;">🎓 Módulos do Treinamento</h2>
+        
+        <div style="display:grid; gap:24px;">
+          <div class="card" style="border-left:4px solid var(--brand); padding:32px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h3 style="margin:0; font-size:20px;">🎯 Módulo 1: Fundamentos</h3>
+              <div style="background:rgba(244, 180, 0, 0.1); padding:6px 12px; border-radius:20px; font-size:12px; color:var(--brand); font-weight:600;">4 aulas • 3h</div>
+            </div>
+            <p class="muted" style="margin-bottom:20px; font-size:16px;">Base sólida para começar no marketing digital</p>
+            <ul style="color:var(--muted); font-size:15px; line-height:1.8; margin:0; padding-left:20px;">
+              <li>Mindset empreendedor: como pensar como um empresário</li>
+              <li>Panorama do marketing digital no Brasil</li>
+              <li>Principais modelos de negócio online</li>
+              <li>Como definir suas metas e objetivos realistas</li>
+            </ul>
+          </div>
+          
+          <div class="card" style="border-left:4px solid var(--brand); padding:32px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h3 style="margin:0; font-size:20px;">📈 Módulo 2: Escolha do Nicho</h3>
+              <div style="background:rgba(244, 180, 0, 0.1); padding:6px 12px; border-radius:20px; font-size:12px; color:var(--brand); font-weight:600;">5 aulas • 4h</div>
+            </div>
+            <p class="muted" style="margin-bottom:20px; font-size:16px;">Identifique mercados lucrativos e com demanda</p>
+            <ul style="color:var(--muted); font-size:15px; line-height:1.8; margin:0; padding-left:20px;">
+              <li>Como escolher um nicho lucrativo (método dos 3 pilares)</li>
+              <li>Validação de mercado: técnicas para testar demanda</li>
+              <li>Análise de saturação e oportunidades</li>
+              <li>10 nichos validados com alta conversão</li>
+              <li>Planilha de análise de nicho (template incluso)</li>
+            </ul>
+          </div>
+          
+          <div class="card" style="border-left:4px solid var(--brand); padding:32px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h3 style="margin:0; font-size:20px;">🔍 Módulo 3: Pesquisa de Mercado</h3>
+              <div style="background:rgba(244, 180, 0, 0.1); padding:6px 12px; border-radius:20px; font-size:12px; color:var(--brand); font-weight:600;">4 aulas • 3h</div>
+            </div>
+            <p class="muted" style="margin-bottom:20px; font-size:16px;">Espione e modele concorrentes de sucesso</p>
+            <ul style="color:var(--muted); font-size:15px; line-height:1.8; margin:0; padding-left:20px;">
+              <li>Ferramentas gratuitas de espionagem</li>
+              <li>Como analisar páginas de venda dos concorrentes</li>
+              <li>Identificação de gaps no mercado</li>
+              <li>Mapeamento da jornada do cliente</li>
+            </ul>
+          </div>
+          
+          <div class="card" style="border-left:4px solid var(--brand); padding:32px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h3 style="margin:0; font-size:20px;">📱 Módulo 4: Criação de Conteúdo</h3>
+              <div style="background:rgba(244, 180, 0, 0.1); padding:6px 12px; border-radius:20px; font-size:12px; color:var(--brand); font-weight:600;">6 aulas • 5h</div>
+            </div>
+            <p class="muted" style="margin-bottom:20px; font-size:16px;">Produza conteúdo que atrai e converte</p>
+            <ul style="color:var(--muted); font-size:15px; line-height:1.8; margin:0; padding-left:20px;">
+              <li>Estratégia de conteúdo para cada rede social</li>
+              <li>Como criar posts que geram engajamento</li>
+              <li>Calendário editorial: planejamento de 30 dias</li>
+              <li>Ferramentas gratuitas para design (Canva, etc.)</li>
+              <li>Banco de ideias: 100+ temas de conteúdo</li>
+              <li>Como replicar conteúdo viral do seu nicho</li>
+            </ul>
+          </div>
+          
+          <div class="card" style="border-left:4px solid var(--brand); padding:32px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h3 style="margin:0; font-size:20px;">✍️ Módulo 5: Copywriting Básico</h3>
+              <div style="background:rgba(244, 180, 0, 0.1); padding:6px 12px; border-radius:20px; font-size:12px; color:var(--brand); font-weight:600;">5 aulas • 4h</div>
+            </div>
+            <p class="muted" style="margin-bottom:20px; font-size:16px;">Escreva textos que vendem e persuadem</p>
+            <ul style="color:var(--muted); font-size:15px; line-height:1.8; margin:0; padding-left:20px;">
+              <li>Fundamentos da persuasão aplicada</li>
+              <li>Fórmulas de copy que funcionam (AIDA, PAS, etc.)</li>
+              <li>Como escrever headlines irresistíveis</li>
+              <li>Gatilhos mentais mais eficazes</li>
+              <li>Templates de copy para redes sociais</li>
+            </ul>
+          </div>
+          
+          <div class="card" style="border-left:4px solid var(--brand); padding:32px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h3 style="margin:0; font-size:20px;">🛠️ Módulo 6: Ferramentas Gratuitas</h3>
+              <div style="background:rgba(244, 180, 0, 0.1); padding:6px 12px; border-radius:20px; font-size:12px; color:var(--brand); font-weight:600;">3 aulas • 2h</div>
+            </div>
+            <p class="muted" style="margin-bottom:20px; font-size:16px;">Stack completo sem gastar nada</p>
+            <ul style="color:var(--muted); font-size:15px; line-height:1.8; margin:0; padding-left:20px;">
+              <li>Ferramentas para criação de conteúdo</li>
+              <li>Plataformas de hospedagem gratuita</li>
+              <li>Automação de redes sociais</li>
+              <li>Analytics e métricas essenciais</li>
+            </ul>
+          </div>
+          
+          <div class="card" style="border-left:4px solid var(--brand); padding:32px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h3 style="margin:0; font-size:20px;">⚡ Módulo 7: Primeiras Vendas</h3>
+              <div style="background:rgba(244, 180, 0, 0.1); padding:6px 12px; border-radius:20px; font-size:12px; color:var(--brand); font-weight:600;">6 aulas • 5h</div>
+            </div>
+            <p class="muted" style="margin-bottom:20px; font-size:16px;">Estratégias para faturar rapidamente</p>
+            <ul style="color:var(--muted); font-size:15px; line-height:1.8; margin:0; padding-left:20px;">
+              <li>Como conseguir seus primeiros 100 seguidores</li>
+              <li>Estratégia de lançamento em 7 dias</li>
+              <li>Vendas pelo Instagram: passo a passo</li>
+              <li>Como precificar seus produtos/serviços</li>
+              <li>Técnicas de fechamento de vendas</li>
+              <li>Scripts de vendas testados e aprovados</li>
+            </ul>
+          </div>
+          
+          <div class="card" style="border-left:4px solid var(--brand); padding:32px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h3 style="margin:0; font-size:20px;">💡 Módulo 8: Otimização</h3>
+              <div style="background:rgba(244, 180, 0, 0.1); padding:6px 12px; border-radius:20px; font-size:12px; color:var(--brand); font-weight:600;">4 aulas • 3h</div>
+            </div>
+            <p class="muted" style="margin-bottom:20px; font-size:16px;">Melhore seus resultados continuamente</p>
+            <ul style="color:var(--muted); font-size:15px; line-height:1.8; margin:0; padding-left:20px;">
+              <li>Métricas que realmente importam</li>
+              <li>Testes A/B para melhorar conversão</li>
+              <li>Como aumentar o ticket médio</li>
+              <li>Otimização de funil de vendas</li>
+            </ul>
+          </div>
+          
+          <div class="card" style="border-left:4px solid var(--brand); padding:32px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h3 style="margin:0; font-size:20px;">🤝 Módulo 9: Relacionamento</h3>
+              <div style="background:rgba(244, 180, 0, 0.1); padding:6px 12px; border-radius:20px; font-size:12px; color:var(--brand); font-weight:600;">4 aulas • 3h</div>
+            </div>
+            <p class="muted" style="margin-bottom:20px; font-size:16px;">Construa uma base de clientes fiéis</p>
+            <ul style="color:var(--muted); font-size:15px; line-height:1.8; margin:0; padding-left:20px;">
+              <li>Estratégias de retenção de clientes</li>
+              <li>Como criar uma comunidade engajada</li>
+              <li>Programa de indicações que funciona</li>
+              <li>Atendimento ao cliente de excelência</li>
+            </ul>
+          </div>
+          
+          <div class="card" style="border-left:4px solid var(--brand); padding:32px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h3 style="margin:0; font-size:20px;">📋 Módulo 10: Escalabilidade</h3>
+              <div style="background:rgba(244, 180, 0, 0.1); padding:6px 12px; border-radius:20px; font-size:12px; color:var(--brand); font-weight:600;">5 aulas • 4h</div>
+            </div>
+            <p class="muted" style="margin-bottom:20px; font-size:16px;">Automatize e expanda seu negócio</p>
+            <ul style="color:var(--muted); font-size:15px; line-height:1.8; margin:0; padding-left:20px;">
+              <li>Como criar sistemas automatizados</li>
+              <li>Delegação e terceirização inteligente</li>
+              <li>Expansão para novos canais</li>
+              <li>Planejamento de crescimento sustentável</li>
+              <li>Quando e como investir em tráfego pago</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Materiais Complementares -->
+    <section class="section">
+      <div class="wrap">
+        <h2 style="text-align:center; margin-bottom:48px; font-size:28px;">📚 Materiais Complementares</h2>
+        
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(350px, 1fr)); gap:32px; margin-bottom:48px;">
+          <div style="background:rgba(244, 180, 0, 0.05); padding:32px; border-radius:16px; border:1px solid rgba(244, 180, 0, 0.2);">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+              <span style="color:var(--brand); font-size:32px;">📋</span>
+              <h3 style="color:var(--brand); margin:0; font-size:22px;">Templates e Planilhas</h3>
+            </div>
+            <ul style="color:var(--muted); font-size:15px; line-height:1.8; margin:0; padding-left:20px;">
+              <li>Planilha de análise de nicho</li>
+              <li>Calendário editorial 30 dias</li>
+              <li>Templates de copy para redes sociais</li>
+              <li>Planilha de controle financeiro</li>
+              <li>Checklist de lançamento</li>
+              <li>Calculadora de preços</li>
+              <li>Planilha de métricas</li>
+            </ul>
+          </div>
+          
+          <div style="background:rgba(18, 214, 64, 0.05); padding:32px; border-radius:16px; border:1px solid rgba(18, 214, 64, 0.2);">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+              <span style="color:var(--brand-2); font-size:32px;">📖</span>
+              <h3 style="color:var(--brand-2); margin:0; font-size:22px;">E-books Exclusivos</h3>
+            </div>
+            <ul style="color:var(--muted); font-size:15px; line-height:1.8; margin:0; padding-left:20px;">
+              <li>"100 Ideias de Conteúdo Viral"</li>
+              <li>"Guia Completo de Ferramentas Gratuitas"</li>
+              <li>"Scripts de Vendas Testados"</li>
+              <li>"Manual de Gatilhos Mentais"</li>
+              <li>"Dicionário do Marketing Digital"</li>
+              <li>"Guia de Automação Gratuita"</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bônus -->
+        <div style="text-align:center; margin-top:64px;">
+          <h3 style="color:var(--brand); margin-bottom:32px; font-size:24px;">🎁 Bônus Especiais Inclusos</h3>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:24px; max-width:800px; margin:0 auto;">
+            <div class="card" style="background:linear-gradient(135deg, rgba(244, 180, 0, 0.1), rgba(244, 180, 0, 0.05)); border:2px solid rgba(244, 180, 0, 0.3); padding:32px; text-align:center;">
+              <div style="font-size:48px; margin-bottom:16px;">🎯</div>
+              <h3 style="color:var(--brand); margin-bottom:12px;">Mentoria Direta</h3>
+              <p class="muted" style="font-size:15px; line-height:1.6;">Suporte personalizado via Instagram para tirar dúvidas e acelerar seus resultados</p>
+            </div>
+            <div class="card" style="background:linear-gradient(135deg, rgba(18, 214, 64, 0.1), rgba(18, 214, 64, 0.05)); border:2px solid rgba(18, 214, 64, 0.3); padding:32px; text-align:center;">
+              <div style="font-size:48px; margin-bottom:16px;">🚀</div>
+              <h3 style="color:var(--brand-2); margin-bottom:12px;">Acesso Vitalício</h3>
+              <p class="muted" style="font-size:15px; line-height:1.6;">Todas as atualizações e novos conteúdos incluídos sem custo adicional</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div style="text-align:center; margin-bottom:48px;">
+          <h2 style="margin-bottom:16px;">💬 Resultados dos Alunos:</h2>
+          <p style="color:var(--muted); font-size:18px;">Pessoas reais que aplicaram o método e obtiveram resultados</p>
+          <div style="display:flex; justify-content:center; gap:24px; margin-top:24px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:8px; background:rgba(18, 214, 64, 0.1); padding:12px 20px; border-radius:999px; border:1px solid rgba(18, 214, 64, 0.3);">
+              <span style="color:var(--brand-2); font-size:20px;">⭐</span>
+              <span style="font-weight:600; color:var(--brand-2);">4.9/5</span>
+              <span style="color:var(--muted);">Avaliação média</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; background:rgba(244, 180, 0, 0.1); padding:12px 20px; border-radius:999px; border:1px solid rgba(244, 180, 0, 0.3);">
+              <span style="color:var(--brand); font-size:20px;">👥</span>
+              <span style="font-weight:600; color:var(--brand);">347</span>
+              <span style="color:var(--muted);">Alunos ativos</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonials">
+          <div class="testimonial" style="position:relative; overflow:hidden;">
+            <div style="position:absolute; top:16px; right:16px; background:rgba(18, 214, 64, 0.2); padding:4px 8px; border-radius:6px; font-size:12px; color:var(--brand-2); font-weight:600;">✓ VERIFICADO</div>
+            <div style="display:flex; gap:4px; margin-bottom:12px;">
+              <span style="color:#ffd700;">⭐⭐⭐⭐⭐</span>
+            </div>
+            <p style="font-style:italic; line-height:1.6;">"Comecei do zero total no digital. Seguindo o passo a passo, consegui minha primeira venda em 3 semanas. Hoje, 2 meses depois, já tenho uma renda extra de R$ 2.500/mês. O conteúdo é direto ao ponto."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" style="background:linear-gradient(135deg, #ff6b6b, #ee5a24);">M</div>
+              <div>
+                <div style="font-weight:600;">Marcos Silva</div>
+                <div class="muted">Vendedor • São Paulo</div>
+                <div style="font-size:12px; color:var(--brand-2); margin-top:4px;">💰 R$ 2.500/mês extra</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial" style="position:relative; overflow:hidden;">
+            <div style="position:absolute; top:16px; right:16px; background:rgba(18, 214, 64, 0.2); padding:4px 8px; border-radius:6px; font-size:12px; color:var(--brand-2); font-weight:600;">✓ VERIFICADO</div>
+            <div style="display:flex; gap:4px; margin-bottom:12px;">
+              <span style="color:#ffd700;">⭐⭐⭐⭐⭐</span>
+            </div>
+            <p style="font-style:italic; line-height:1.6;">"Estava desempregada e precisava de uma renda. O treinamento me deu clareza sobre como começar. Em 2 meses consegui R$ 1.800 vendendo produtos digitais. Não é muito, mas já ajuda bastante!"</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" style="background:linear-gradient(135deg, #a29bfe, #6c5ce7);">C</div>
+              <div>
+                <div style="font-weight:600;">Carla Mendes</div>
+                <div class="muted">Estudante • Rio de Janeiro</div>
+                <div style="font-size:12px; color:var(--brand-2); margin-top:4px;">💰 R$ 1.800 em 2 meses</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial" style="position:relative; overflow:hidden;">
+            <div style="position:absolute; top:16px; right:16px; background:rgba(18, 214, 64, 0.2); padding:4px 8px; border-radius:6px; font-size:12px; color:var(--brand-2); font-weight:600;">✓ VERIFICADO</div>
+            <div style="display:flex; gap:4px; margin-bottom:12px;">
+              <span style="color:#ffd700;">⭐⭐⭐⭐⭐</span>
+            </div>
+            <p style="font-style:italic; line-height:1.6;">"Já tinha tentado outros cursos antes. Este foi diferente - mais prático e realista. Consegui estruturar meu negócio e hoje tenho uma renda extra de R$ 1.200/mês. Vale cada centavo!"</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" style="background:linear-gradient(135deg, #00b894, #00a085);">R</div>
+              <div>
+                <div style="font-weight:600;">Roberto Lima</div>
+                <div class="muted">Técnico em TI • Minas Gerais</div>
+                <div style="font-size:12px; color:var(--brand-2); margin-top:4px;">💰 R$ 1.200/mês extra</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial" style="position:relative; overflow:hidden;">
+            <div style="position:absolute; top:16px; right:16px; background:rgba(18, 214, 64, 0.2); padding:4px 8px; border-radius:6px; font-size:12px; color:var(--brand-2); font-weight:600;">✓ VERIFICADO</div>
+            <div style="display:flex; gap:4px; margin-bottom:12px;">
+              <span style="color:#ffd700;">⭐⭐⭐⭐⭐</span>
+            </div>
+            <p style="font-style:italic; line-height:1.6;">"Meu maior erro foi demorar para entrar! Em 60 dias aplicando as estratégias, consegui R$ 28 mil. O networking do grupo é sensacional, todo mundo se ajuda."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" style="background:linear-gradient(135deg, #fd79a8, #e84393);">J</div>
+              <div>
+                <div style="font-weight:600;">Juliana Santos</div>
+                <div class="muted">Coach Online • Bahia</div>
+                <div style="font-size:12px; color:var(--brand-2); margin-top:4px;">💰 R$ 28.000 em 60 dias</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial" style="position:relative; overflow:hidden;">
+            <div style="position:absolute; top:16px; right:16px; background:rgba(18, 214, 64, 0.2); padding:4px 8px; border-radius:6px; font-size:12px; color:var(--brand-2); font-weight:600;">✓ VERIFICADO</div>
+            <div style="display:flex; gap:4px; margin-bottom:12px;">
+              <span style="color:#ffd700;">⭐⭐⭐⭐⭐</span>
+            </div>
+            <p style="font-style:italic; line-height:1.6;">"Trabalho como motorista de app e queria uma renda extra. Seguindo o método, já consegui R$ 12 mil no primeiro mês! Agora posso diminuir as horas no trânsito."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" style="background:linear-gradient(135deg, #fdcb6e, #e17055);">D</div>
+              <div>
+                <div style="font-weight:600;">Diego Ferreira</div>
+                <div class="muted">Motorista/Afiliado • Paraná</div>
+                <div style="font-size:12px; color:var(--brand-2); margin-top:4px;">💰 R$ 12.000 no 1º mês</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial" style="position:relative; overflow:hidden;">
+            <div style="position:absolute; top:16px; right:16px; background:rgba(18, 214, 64, 0.2); padding:4px 8px; border-radius:6px; font-size:12px; color:var(--brand-2); font-weight:600;">✓ VERIFICADO</div>
+            <div style="display:flex; gap:4px; margin-bottom:12px;">
+              <span style="color:#ffd700;">⭐⭐⭐⭐⭐</span>
+            </div>
+            <p style="font-style:italic; line-height:1.6;">"Sou aposentada e queria uma renda extra. Com 67 anos, achei que seria difícil, mas o João me ensinou tudo passo a passo. Já fiz R$ 6 mil em 30 dias!"</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" style="background:linear-gradient(135deg, #74b9ff, #0984e3);">L</div>
+              <div>
+                <div style="font-weight:600;">Lúcia Rodrigues</div>
+                <div class="muted">Aposentada • Ceará</div>
+                <div style="font-size:12px; color:var(--brand-2); margin-top:4px;">💰 R$ 6.000 em 30 dias</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:40px; padding:24px; background:rgba(18, 214, 64, 0.05); border-radius:16px; border:1px solid rgba(18, 214, 64, 0.2);">
+          <h3 style="color:var(--brand-2); margin-bottom:12px;">📊 Nossos Números</h3>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:20px; margin-top:20px;">
+            <div>
+              <div style="font-size:28px; font-weight:800; color:var(--brand);">347</div>
+              <div style="color:var(--muted); font-size:14px;">Alunos ativos</div>
+            </div>
+            <div>
+              <div style="font-size:28px; font-weight:800; color:var(--brand);">4.9/5</div>
+              <div style="color:var(--muted); font-size:14px;">Avaliação média</div>
+            </div>
+            <div>
+              <div style="font-size:28px; font-weight:800; color:var(--brand);">89%</div>
+              <div style="color:var(--muted); font-size:14px;">Concluem o curso</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="pricing">
+          <div>
+            <h2 style="margin-top:0;">Entre para o Clube Agora</h2>
+            <div class="price">
+              <span class="from">R$ 297</span>
+              <span style="color:var(--brand);">R$ 197</span>
+            </div>
+            <p style="color:var(--muted); margin:16px 0;">Promoção de lançamento - últimas vagas</p>
+            <a href="https://pay.cakto.com.br/nq8odfq?affiliate=YRsumKww" class="btn btn-large" target="_blank">Garantir Minha Vaga</a>
+            <div style="display:flex; align-items:center; justify-content:center; gap:20px; margin-top:20px; flex-wrap:wrap;">
+              <div class="guarantee-badge">
+                <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="30" cy="30" r="28" fill="#12d640" stroke="#0ea832" stroke-width="2"/>
+                  <path d="M30 8L35.5 18.5L47 20L38.5 28L41 39.5L30 34L19 39.5L21.5 28L13 20L24.5 18.5L30 8Z" fill="white"/>
+                  <text x="30" y="48" text-anchor="middle" fill="white" font-size="8" font-weight="bold">7 DIAS</text>
+                </svg>
+                <div style="text-align:center; margin-top:8px;">
+                  <div style="font-weight:800; color:var(--brand-2); font-size:14px;">GARANTIA</div>
+                  <div style="font-size:12px; color:var(--muted);">100% do dinheiro de volta</div>
+                </div>
+              </div>
+              <div style="text-align:left; color:var(--muted); font-size:14px;">
+                💳 Parcelamento em até 12x<br>
+                🔒 Pagamento 100% seguro<br>
+                ✅ Suporte especializado
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="faq">
+          <h2 style="text-align:center; margin-bottom:32px;">Perguntas Frequentes</h2>
+          
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span>Como funciona o acesso ao conteúdo?</span>
+              <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>Após a confirmação do pagamento, você recebe imediatamente o acesso à área de membros com todo o conteúdo disponível.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span>Posso cancelar se não gostar?</span>
+              <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>Sim! Oferecemos garantia incondicional de 7 dias. Se não ficar satisfeito, devolvemos 100% do seu dinheiro.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span>O Novos Afortunados é recomendado para iniciantes?</span>
+              <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>O conteúdo do Novos Afortunados vai do zero ao avançado, e funciona para quem não sabe nada e também quem já sabe e quer escalar seus resultados.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span>Quanto tempo terei acesso?</span>
+              <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>O período é de 1 ano, após isso, caso a compra seja feita no cartão de crédito, a renovação é feita automaticamente. Caso não queira renovar, basta cancelar a assinatura trimestral.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span>Aulas ao vivo ficarão gravadas?</span>
+              <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>Sim, todas aulas que tiver ao vivo ficarão gravadas!</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span>Sobre o que é o conteúdo do Novos Afortunados?</span>
+              <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>Irei abordar temas sobre funis de vendas, aumento de faturamento, criação e escala de campanhas de anúncios, copy (persuação para vendas), espionagem e modelagem de concorrentes, networking, segredos diários, planejamentos e insights.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span>Preciso mostrar o rosto para ter resultados?</span>
+              <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>Não, pois todo o método aplicado será de forma automática e anônima, não será necessário aparecer com sua imagem.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span>Tem suporte?</span>
+              <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>Sim, você terá suporte exclusivo diretamente no direct do perfil @eujoaojota.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Countdown Timer
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      tomorrow.setHours(0, 0, 0, 0);
+      
+      const distance = tomorrow.getTime() - now;
+      
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      
+      document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+      document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+      document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+    }
+    
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // FAQ Toggle
+    function toggleFaq(element) {
+      const faqItem = element.parentElement;
+      const isActive = faqItem.classList.contains('active');
+      
+      // Close all FAQ items
+      document.querySelectorAll('.faq-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      
+      // Open clicked item if it wasn't active
+      if (!isActive) {
+        faqItem.classList.add('active');
+      }
+    }
+
+    // Purchase Handler
+    function handlePurchase() {
+      alert('Redirecionando para o checkout seguro...\n\n(Esta é uma demonstração. Em um site real, isso levaria à página de pagamento)');
+    }
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97160b3920885213',t:'MTc1NTU2ODY4NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
